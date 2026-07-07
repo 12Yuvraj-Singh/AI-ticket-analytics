@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent IT Ticket Auto-Resolution Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div>
+                <div class="brand">
+                    <div class="brand-icon"></div>
+                    <div class="brand-text">
+                        <h1>AutoResolve</h1>
+                        <span>Enterprise IT support</span>
+                    </div>
+                </div>
+                
+                <div class="nav-section">
+                    <p class="nav-section-title">Navigation</p>
+                    <nav class="nav-links">
+                        <a href="#" class="nav-item active">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+                            Dashboard
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- AI Engine status subsystems -->
+                <div class="engine-status-panel">
+                    <p class="nav-section-title">AI Subsystems</p>
+                    <div class="subsystem-list">
+                        <div class="subsystem-item">
+                            <span class="subsystem-name">LLM Engine</span>
+                            <span class="subsystem-badge online" id="status-llm">Connected</span>
+                        </div>
+                        <div class="subsystem-item">
+                            <span class="subsystem-name">Embedding</span>
+                            <span class="subsystem-badge online" id="status-embedding">Ready</span>
+                        </div>
+                        <div class="subsystem-item">
+                            <span class="subsystem-name">Vector DB</span>
+                            <span class="subsystem-badge online" id="status-database">Connected</span>
+                        </div>
+                        <div class="subsystem-item">
+                            <span class="subsystem-name">OCR Service</span>
+                            <span class="subsystem-badge online" id="status-ocr">Ready</span>
+                        </div>
+                        <div class="subsystem-item">
+                            <span class="subsystem-name">Knowledge Base</span>
+                            <span class="subsystem-badge online" id="status-kb">Loaded</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="system-status">
+                <div class="status-indicator online"></div>
+                <div class="status-details">
+                    <p class="status-label">Global AI Status</p>
+                    <p class="status-value">Active & Synchronized</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="welcome">
+                    <h2>Enterprise Ticket Analytics</h2>
+                    <p>Real-time automated ingestion, classification, and RAG resolution engine.</p>
+                </div>
+                <div class="time-widget">
+                    <span id="current-time">Mon 21:09 UTC</span>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper blue">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Monthly Workload</h3>
+                        <p class="stat-value" id="stat-monthly">2,145,763</p>
+                        <span class="stat-subtext">Today: <strong id="stat-today">3,241</strong> ingested</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper green">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>AI Success Rate</h3>
+                        <p class="stat-value" id="stat-resolved-rate">93.8%</p>
+                        <span class="stat-subtext" id="stat-resolved-count">0 tickets resolved</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper orange">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Escalation Rate</h3>
+                        <p class="stat-value" id="stat-escalated-rate">6.2%</p>
+                        <span class="stat-subtext" id="stat-escalated-count">0 tickets escalated</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper purple">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Avg Resolution Latency</h3>
+                        <p class="stat-value" id="stat-latency">1.34s</p>
+                        <span class="stat-subtext">Target compliance: <strong>&lt; 2.00s</strong></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flat Analytics Charts -->
+            <section class="analytics-charts-grid">
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h4>Ticket Category Distribution</h4>
+                        <span class="badge">Real-time Predictions</span>
+                    </div>
+                    <div class="pie-chart-wrapper">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle-slice network" stroke-dasharray="45, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle-slice software" stroke-dasharray="37, 100" stroke-dashoffset="-45" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle-slice hardware" stroke-dasharray="18, 100" stroke-dashoffset="-82" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="chart-legend">
+                            <div class="legend-item"><span class="color-dot network"></span>Network (45%)</div>
+                            <div class="legend-item"><span class="color-dot software"></span>Software (37%)</div>
+                            <div class="legend-item"><span class="color-dot hardware"></span>Hardware (18%)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container glass-panel">
+                    <div class="chart-header">
+                        <h4>Weekly Ticket Volume</h4>
+                        <span class="badge">Enterprise Scale</span>
+                    </div>
+                    <div class="line-chart-wrapper">
+                        <svg viewBox="0 0 100 24" class="line-chart">
+                            <path class="line-area-path" d="M0,20 L20,16 L40,18 L60,12 L80,8 L100,6 L100,24 L0,24 Z" />
+                            <path class="line-path" d="M0,20 L20,16 L40,18 L60,12 L80,8 L100,6" />
+                        </svg>
+                        <div class="line-chart-labels">
+                            <span>Mon (1.9M)</span>
+                            <span>Wed (2.0M)</span>
+                            <span>Fri (2.1M)</span>
+                            <span>Sun (2.2M)</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Working Body -->
+            <div class="dashboard-body">
+                <!-- Left Ingest Form -->
+                <div class="left-section">
+                    <div class="form-container glass-panel">
+                        <div class="panel-header">
+                            <h3>Ingest Support Ticket</h3>
+                            <p>Simulation of multi-channel input (Web, Logs, Images)</p>
+                        </div>
+                        <form id="ticket-form" enctype="multipart/form-data">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" name="company" placeholder="e.g. Retail Brands" required>
+                                    <span class="text-xxs font-semibold mt-1" id="company-err" style="color: var(--clr-error); display: none;"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">User Email</label>
+                                    <input type="email" id="email" name="email" placeholder="user@company.com" required>
+                                    <span class="text-xxs font-semibold mt-1" id="email-err" style="color: var(--clr-error); display: none;"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="title">Issue Summary / Title</label>
+                                <input type="text" id="title" name="title" placeholder="e.g. vpn nt wrk" required>
+                                <span class="text-xxs font-semibold mt-1" id="title-err" style="color: var(--clr-error); display: none;"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Detailed Description</label>
+                                <textarea id="description" name="description" rows="4" placeholder="Describe the issue, paste errors, or paste application logs..." required></textarea>
+                                <span class="text-xxs font-semibold mt-1" id="description-err" style="color: var(--clr-error); display: none;"></span>
+                            </div>
+                            
+                            <!-- File Upload dropzone -->
+                            <div class="form-group">
+                                <label>Upload Attachments</label>
+                                <div class="upload-dropzone" id="dropzone">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                    <p class="dropzone-text">Drag & drop logs/screenshots or click to upload</p>
+                                    <span class="dropzone-subtext">Supports PNG, JPG, JPEG, LOG, TXT, PDF (Max 5MB)</span>
+                                    <input type="file" id="attachment" name="attachment" style="display: none;" accept=".png,.jpg,.jpeg,.log,.txt,.pdf">
+                                </div>
+                                <div class="file-preview-banner" id="file-preview" style="display: none;">
+                                    <span class="file-name" id="selected-file-name">file.png</span>
+                                    <button type="button" class="remove-file-btn" id="remove-file">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="submit-btn" id="submit-ticket-btn" disabled>
+                                <span>Ingest & Run Pipeline</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Queue Queue -->
+                <div class="right-section">
+                    <div class="queue-container glass-panel">
+                        <!-- Search & filter panel -->
+                        <div class="search-filter-panel">
+                            <div class="search-box">
+                                <input type="text" id="search-input" placeholder="Search by ID, Company, or Category...">
+                            </div>
+                            <div class="advanced-filters">
+                                <div class="filter-group">
+                                    <span class="filter-label">Priority:</span>
+                                    <button class="badge filter-btn-prio active" data-prio="all">All</button>
+                                    <button class="badge filter-btn-prio" data-prio="Critical">Critical</button>
+                                    <button class="badge filter-btn-prio" data-prio="High">High</button>
+                                    <button class="badge filter-btn-prio" data-prio="Medium">Medium</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="queue-header">
+                            <div class="header-left">
+                                <h3>Pipeline Queue</h3>
+                                <span class="badge" id="queue-count">0 tickets</span>
+                            </div>
+                            <div class="queue-filters">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="Resolved">Resolved</button>
+                                <button class="filter-btn" data-filter="Escalated">Escalated</button>
+                            </div>
+                        </div>
+
+                        <!-- Ticket list container -->
+                        <div class="ticket-list" id="ticket-list-container">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Pipeline Processing Stepper Overlay -->
+    <div class="modal-overlay" id="pipeline-modal" style="display: none;">
+        <div class="modal-card pipeline-card glass-panel">
+            <h3>AI Pipeline Running</h3>
+            <p>Processing support inputs through extraction, normalizations, and RAG resolution.</p>
+            <div class="pipeline-stepper">
+                <div class="step-node" id="step-upload">
+                    <div class="node-dot"></div>
+                    <span>Ingesting & Uploading</span>
+                </div>
+                <div class="step-node" id="step-ocr">
+                    <div class="node-dot"></div>
+                    <span>Multimodal OCR Text Detection</span>
+                </div>
+                <div class="step-node" id="step-cleaning">
+                    <div class="node-dot"></div>
+                    <span>NLP Normalization & Clean</span>
+                </div>
+                <div class="step-node" id="step-class">
+                    <div class="node-dot"></div>
+                    <span>Hierarchical Classifier</span>
+                </div>
+                <div class="step-node" id="step-embed">
+                    <div class="node-dot"></div>
+                    <span>Vector Search KB</span>
+                </div>
+                <div class="step-node" id="step-rag">
+                    <div class="node-dot"></div>
+                    <span>LLM Resolution Synthesis</span>
+                </div>
+                <div class="step-node" id="step-llm">
+                    <div class="node-dot"></div>
+                    <span>Execution complete</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inspector Modal (Ticket Details & RAG Walkthrough) -->
+    <div class="modal-overlay" id="inspector-modal" style="display: none;">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <div class="modal-title-area">
+                    <span class="modal-subtitle" id="modal-ticket-id">Ticket #12345</span>
+                    <h3 id="modal-ticket-title">Unable to connect to the corporate network via VPN</h3>
+                </div>
+                <button class="close-modal-btn" id="close-modal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-info-grid">
+                    <div class="info-card">
+                        <span class="info-label">Customer Company</span>
+                        <span class="info-value" id="modal-company">Enterprise A</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">User Email</span>
+                        <span class="info-value" id="modal-user">user@enterprise.com</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Status</span>
+                        <span class="badge font-bold" id="modal-status">Resolved</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Priority</span>
+                        <span class="badge font-bold" id="modal-priority">High</span>
+                    </div>
+                </div>
+
+                <div class="modal-sections">
+                    <div class="modal-column">
+                        <div class="detail-block">
+                            <h4>Raw Ticket Input</h4>
+                            <p class="description-text" id="modal-description">No details provided.</p>
+                        </div>
+
+                        <!-- Side-by-Side spelling normalization -->
+                        <div class="detail-block" id="modal-normal-block">
+                            <h4>NLP Normalization Analysis</h4>
+                            <div class="nlp-comparison-grid">
+                                <div class="nlp-card original">
+                                    <span class="info-label">Original Noisy Input</span>
+                                    <p id="modal-text-original"></p>
+                                </div>
+                                <div class="nlp-card normalized">
+                                    <span class="info-label">AI Spelling Corrected</span>
+                                    <p id="modal-text-normalized"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-block" id="modal-ocr-block" style="display: none;">
+                            <h4>OCR Extracted Text / Attachment Logs</h4>
+                            <pre class="code-block" id="modal-ocr-text"></pre>
+                        </div>
+
+                        <div class="detail-block">
+                            <h4>AI Extraction & Entity tags</h4>
+                            <div class="understanding-tags">
+                                <div class="tag">OS: <strong id="modal-tag-os">Windows 11</strong></div>
+                                <div class="tag">Device: <strong id="modal-tag-device">Laptop</strong></div>
+                                <div class="tag">Application: <strong id="modal-tag-app">Cisco</strong></div>
+                                <div class="tag">Code: <strong id="modal-tag-code">None</strong></div>
+                                <div class="tag">Language: <strong id="modal-tag-lang">English</strong></div>
+                            </div>
+                            <div class="confidence-meter-container">
+                                <div class="confidence-header">
+                                    <span>Classification Confidence</span>
+                                    <span id="modal-confidence">85%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="modal-confidence-bar" style="width: 85%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-column">
+                        <!-- Top matching RAG KB Match Panel -->
+                        <div class="detail-block kb-panel" id="modal-kb-match-container">
+                            <h4>Knowledge Base (RAG Match)</h4>
+                            <div class="kb-match-card">
+                                <div class="kb-match-header">
+                                    <span id="modal-kb-id">KB-101</span>
+                                    <span class="badge resolved" id="modal-kb-score">96% Similarity Match</span>
+                                </div>
+                                <h5 id="modal-kb-title">VPN Connection Failure & DNS Resolution Error</h5>
+                            </div>
+                        </div>
+
+                        <div class="detail-block solution-block" id="modal-solution-container">
+                            <h4 id="solution-header-title">AI Suggested Resolution</h4>
+                            <div class="solution-content" id="modal-resolution-content">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Feedback area -->
+                        <div class="detail-block feedback-block" id="modal-feedback-container" style="display: none;">
+                            <h4>Rate this Auto-Resolution</h4>
+                            <p class="feedback-subtext">Confirm whether the AI suggested solution was successful.</p>
+                            <div class="feedback-actions">
+                                <button class="feedback-btn accept" id="feedback-accept-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    Accept Solution
+                                </button>
+                                <button class="feedback-btn reject" id="feedback-reject-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                    Reject & Escalate
+                                </button>
+                            </div>
+                            <div class="feedback-submitted-message" id="feedback-success-msg" style="display: none;">
+                                Feedback submitted. Thank you for continuous learning inputs!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications wrapper -->
+    <div class="toasts-container" id="toasts-container"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
